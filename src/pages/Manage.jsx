@@ -14,6 +14,7 @@ function Manage() {
     const navigate = useNavigate();
     const isEditing = Boolean(id);
     const isForm = window.location.pathname === "/add" || isEditing;
+    const currentUser = JSON.parse(sessionStorage.getItem("user") || "null");
 
     const getStudents = async () => {
         const res = await allStudentAPI();
@@ -268,6 +269,7 @@ function Manage() {
                                             <td>{entry.dept}</td>
                                             <td>{entry.cgpa}</td>
                                             <td className="text-nowrap">
+                                                {String(entry.ownerId) === currentUser?.id && <>
                                                 <Link
                                                     to={`/edit/${entry._id}`}
                                                     className="btn btn-sm btn-outline-primary me-2"
@@ -281,6 +283,7 @@ function Manage() {
                                                 >
                                                     Delete
                                                 </button>
+                                                </>}
                                             </td>
                                         </tr>
                                     ))
